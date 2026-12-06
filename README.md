@@ -429,6 +429,20 @@ or authentication information.
 - [x] Public demonstration deployment
 - [x] Version 1.0.0 release
 
+## Portfolio Reports
+
+Detailed bilingual engineering reports for Hesab Assist v1.0.0 (December 2026).
+
+| Report | English | Persian |
+|---|---|---|
+| Project Overview | [PDF](docs/portfolio/01_Project_Overview_EN.pdf) | [PDF](docs/portfolio/01_Project_Overview_FA.pdf) |
+| Technical Engineering Report | [PDF](docs/portfolio/02_Technical_Engineering_Report_EN.pdf) | [PDF](docs/portfolio/02_Technical_Engineering_Report_FA.pdf) |
+| Software Testing & Quality Assurance | [PDF](docs/portfolio/03_Software_Testing_QA_Report_EN.pdf) | [PDF](docs/portfolio/03_Software_Testing_QA_Report_FA.pdf) |
+| CI Engineering & Root Cause Analysis | [PDF](docs/portfolio/04_CI_Engineering_Root_Cause_Report_EN.pdf) | [PDF](docs/portfolio/04_CI_Engineering_Root_Cause_Report_FA.pdf) |
+
+These reports document the implementation, recorded validation evidence, engineering decisions and known limitations.
+
+
 ## Developer
 
 **Parnia Sarparastpour**
