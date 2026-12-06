@@ -8,6 +8,7 @@
 ![Browser Tests](https://img.shields.io/badge/browser%20tests-22%20passed-brightgreen)
 ![BDD Tests](https://img.shields.io/badge/BDD-20%20passed-brightgreen)
 ![Total Tests](https://img.shields.io/badge/total-70%20passed-brightgreen)
+[![CI](https://github.com/ParniyaSarparastpour/accounting-support-chatbot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ParniyaSarparastpour/accounting-support-chatbot/actions/workflows/ci.yml)
 ![Interface](https://img.shields.io/badge/interface-Persian%20RTL-001D56)
 
 ## Project Overview
@@ -129,6 +130,7 @@ represent separate development milestones.
 | Behave / Gherkin | Behavior-driven acceptance testing |
 | Page Object Model | Encapsulated browser interactions |
 | Microsoft Edge | Validated browser testing environment |
+| GitHub Actions | Continuous integration and diagnostic workflows |
 | Git and GitHub | Version control and project documentation |
 
 ## Software Architecture
@@ -171,6 +173,10 @@ from the browser interface.
 
 ```text
 accounting-support-chatbot/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── diagnostics.yml
 ├── assets/
 │   └── fonts/
 │       ├── OFL.txt
@@ -179,6 +185,7 @@ accounting-support-chatbot/
 ├── css/
 │   └── style.css
 ├── docs/
+│   ├── ci-engineering-report.md
 │   ├── bdd-testing-guide.md
 │   ├── requirements-traceability-matrix.md
 │   └── validation-log.md
@@ -237,7 +244,10 @@ Open the following address in a browser:
 http://127.0.0.1:8000/
 ```
 
-Click the floating chat launcher to start a conversation.
+Click the floating chat launcher to start a conversation. The default HTTP server
+uses platform MIME mappings; if `.mjs` modules are rejected, use a server
+configured to return `application/javascript` for `.js` and `.mjs`. The test
+servers already enforce this mapping.
 
 ## Automated Software Testing
 
@@ -327,9 +337,9 @@ Latest reported full validation: December 6, 2026.
 
 | Suite | Execution time |
 |---|---:|
-| JavaScript unit tests | 232.9208 ms |
-| pytest / Selenium browser tests | 124.70 s |
-| Behave / Selenium acceptance tests | 38.788 s |
+| JavaScript unit tests | 215.5736 ms |
+| pytest / Selenium browser tests | 122.78 s |
+| Behave / Selenium acceptance tests | 37.504 s |
 
 All three final local runs returned exit code 0; the BDD run
 reported 139 passed steps and no skipped scenarios. The tests
@@ -364,6 +374,32 @@ complete code coverage or the absence of all software defects.
 Additional validation details are available in the
 [development validation log](docs/validation-log.md).
 
+## Continuous Integration
+
+GitHub Actions runs three jobs on `windows-2025` for pushes and pull
+requests targeting `main`, and supports manual dispatch. The browser
+jobs use headless Microsoft Edge and install the pinned Python dependencies.
+JUnit reports are uploaded with 14-day retention.
+
+The first CI run failed because the default Python HTTP server on the
+runner served both `.mjs` files as `text/plain`. Edge rejected the modules,
+preventing chatbot initialization. Explicit JavaScript MIME mappings in
+both test servers and the diagnostic workflow corrected this issue without
+changing the application logic or acceptance criteria.
+
+| Independent CI evidence | Result |
+|---|---|
+| Hesab Assist CI #3, commit `356f47e` | 3/3 jobs successful; 2m 48s |
+| JavaScript unit job | 28/28 passed; 199.7829 ms |
+| pytest JUnit report | 22/22 passed; 126.381 s |
+| Behave JUnit report | 20/20 passed; 43.882122 s |
+| **Total automated CI cases** | **70/70 passed; zero failed or skipped** |
+| Browser Diagnostics #2 | Successful; 1m 7s; captured console empty |
+
+See the [CI engineering report](docs/ci-engineering-report.md) for root
+cause, corrective action, evidence and remaining limitations. The repository
+is private; workflow links and the dynamic badge may require authorized access.
+
 ## Current Limitations
 
 - Responses are generated using predefined rules.
@@ -374,7 +410,9 @@ Additional validation details are available in the
 - Responses are generic educational examples rather than
   verified product-specific instructions.
 - Automated cross-browser validation remains incomplete.
-- Continuous integration and clean-environment installation have not yet been validated.
+- CI installation and execution succeeded on the selected Windows runner; other OS/browser combinations remain unverified.
+- Failure screenshot capture for error statuses has not been deliberately tested.
+- The standalone development server and future hosting must serve JavaScript modules with a valid MIME type.
 - No quantitative code coverage measurement or production deployment is claimed.
 
 Users should not enter confidential financial, personal,
@@ -394,7 +432,7 @@ or authentication information.
 - [x] Behavior-driven development (BDD) test adaptation
 - [x] Full local regression validation (70 executable cases)
 - [x] Requirements traceability and BDD documentation
-- [ ] Continuous integration
+- [x] Continuous integration — three successful jobs and diagnostic retest
 - [ ] Public demonstration deployment
 - [ ] Version 1.0.0 release
 

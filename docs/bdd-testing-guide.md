@@ -1,7 +1,7 @@
 # BDD Acceptance Testing Guide — Hesab Assist
 
 **Maintainer:** Parnia Sarparastpour
-**Validated:** 2026-12-06, Windows 11 / Microsoft Edge 158.0.4370.61
+**Validated:** 2026-12-06, local Windows 11 / Edge 158.0.4370.61 and GitHub Actions Windows runner
 
 ## Purpose and provenance
 
@@ -20,15 +20,14 @@ features/
     chatbot_steps.py       # Given/When/Then bindings and acceptance assertions
 ```
 
-The runner maps Gherkin steps to Python functions, which use the Page Object to interact with actual browser elements. The environment starts a loopback-only HTTP server on an ephemeral port and creates isolated browser sessions for scenarios. Clipboard permission is granted for the local test origin when needed. The test code uses explicit waits for observable UI states. Failure screenshots are intended to be stored under `test-artifacts/bdd/`, which is ignored by Git; screenshot capture for all error statuses has not been verified.
+The runner maps Gherkin steps to Python functions, which use the Page Object to interact with actual browser elements. The environment starts a loopback-only HTTP server on an ephemeral port and creates isolated browser sessions for scenarios. Clipboard permission is granted for the local test origin when needed. The test code uses explicit waits for observable UI states. The server explicitly maps `.js` and `.mjs` to `application/javascript` to avoid platform MIME differences. Failure screenshots are intended to be stored under `test-artifacts/bdd/`, ignored by Git. Capture is attempted for failed, error and hook_error statuses when a driver exists; deliberate failure validation remains pending.
 
 ## Setup
 
-From the repository root in PowerShell, activate the existing Python virtual environment (or create one with Python 3.11). A compatible Edge WebDriver must be accessible locally or through Selenium Manager. The recorded environment includes Python 3.11.9, Selenium 4.54.0, pytest 9.2.0, Behave 1.3.3 and Node.js 24.22.1. The dependency manifest should be checked for Behave before a fresh installation; its current contents were not supplied.
+From the repository root in PowerShell, activate the existing Python virtual environment (or create one with Python 3.11). A compatible Edge WebDriver must be accessible locally or through Selenium Manager. The recorded environment includes Python 3.11.9, Selenium 4.54.0, pytest 9.2.0, Behave 1.3.3 and Node.js 24.22.1. The verified dependency manifest includes pytest 9.2.0, Selenium 4.54.0 and Behave 1.3.3; installation succeeded in CI.
 
 ```powershell
 python -m pip install -r requirements-dev.txt
-python -m pip install behave==1.3.3
 python -m behave --version
 ```
 
@@ -75,9 +74,17 @@ FAQ expectations use independently specified text fragments, not a call to the p
 
 ## Recorded validation
 
-The full BDD run reported one feature, 20 scenarios and 139 steps passed, no failed or skipped cases, exit code 0, and 38.788 seconds of reported duration. All results are from user-provided Windows terminal output. Earlier staged runs detected two undefined steps, corrected by aligning Gherkin wording, and one unhandled native deletion confirmation, corrected by explicit alert detection and acceptance. BDD013 passed both its targeted retest and the full run.
+The full BDD run reported one feature, 20 scenarios and 139 steps passed, no failed or skipped cases, exit code 0, and 37.504 seconds of reported duration. All results are from user-provided Windows terminal output. Earlier staged runs detected two undefined steps, corrected by aligning Gherkin wording, and one unhandled native deletion confirmation, corrected by explicit alert detection and acceptance. BDD013 passed both its targeted retest and the full run.
 
-The final run also emitted a local HTTP `ConnectionResetError` (WinError 10054) following reload validation. It did not cause a scenario error or nonzero exit code; the precise cause is unconfirmed. Keep this diagnostic visible for future investigation.
+The latest local run also emitted a local HTTP `ConnectionResetError` (WinError 10054) following reload validation. It did not cause a scenario error or nonzero exit code; the precise cause is unconfirmed. Keep this diagnostic visible for future investigation.
+
+The initial CI run encountered 20 scenario errors because `.mjs` modules were served as `text/plain`. The corrected run (CI #3, commit `356f47e`) produced a JUnit report with 20 cases, zero failures, errors or skips, and 43.882122 seconds recorded duration. The CI BDD step count has not been checked against the raw console log. A connection reset was also present in the successful XML report. See the [CI engineering report](ci-engineering-report.md).
+
+CI uses the following reporting command:
+
+```powershell
+python -m behave -D browser=edge -D headless=true --format plain --no-capture --junit --junit-directory test-artifacts/behave-junit
+```
 
 ## Complementary regression commands
 
@@ -91,4 +98,4 @@ Run sequentially and record each exit code. The latest full regression produced 
 
 ## Limitations and maintenance
 
-CI, Chrome execution, physical mobile devices, measured code coverage and comprehensive accessibility/security testing are not validated. The suite does not establish accounting-answer correctness or production readiness. Keep test expectations independent; investigate whether failures originate in the application, test implementation or environment before changing either. Update requirements, tests and validation evidence together. Public distribution remains subject to confirmation of applicable rights.
+Chrome execution, physical mobile devices, measured code coverage and comprehensive accessibility/security testing are not validated. CI is validated for the selected Windows runner, not every platform. The suite does not establish accounting-answer correctness or production readiness. Keep test expectations independent; investigate whether failures originate in the application, test implementation or environment before changing either. Update requirements, tests and validation evidence together. Public distribution remains subject to confirmation of applicable rights.
