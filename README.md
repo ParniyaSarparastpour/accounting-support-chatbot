@@ -1,4 +1,3 @@
-
 # Hesab Assist
 
 ### Persian Rule-Based Accounting Support Chatbot
@@ -7,6 +6,8 @@
 ![Language](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E)
 ![Unit Tests](https://img.shields.io/badge/unit%20tests-28%20passed-brightgreen)
 ![Browser Tests](https://img.shields.io/badge/browser%20tests-22%20passed-brightgreen)
+![BDD Tests](https://img.shields.io/badge/BDD-20%20passed-brightgreen)
+![Total Tests](https://img.shields.io/badge/total-70%20passed-brightgreen)
 ![Interface](https://img.shields.io/badge/interface-Persian%20RTL-001D56)
 
 ## Project Overview
@@ -125,6 +126,8 @@ represent separate development milestones.
 | Python | Browser testing infrastructure |
 | pytest | Test execution and regression testing |
 | Selenium WebDriver | End-to-end browser automation |
+| Behave / Gherkin | Behavior-driven acceptance testing |
+| Page Object Model | Encapsulated browser interactions |
 | Microsoft Edge | Validated browser testing environment |
 | Git and GitHub | Version control and project documentation |
 
@@ -140,6 +143,9 @@ flowchart TD
     F["Browser LocalStorage"]
     G["Automated Unit Tests"]
     H["Browser Regression Tests"]
+    I["Gherkin Scenarios"]
+    J["Behave Steps and Hooks"]
+    K["Selenium Page Object"]
 
     A <--> B
     B <--> C
@@ -150,6 +156,9 @@ flowchart TD
     G -.-> D
     H -.-> A
     H -.-> B
+    I --> J
+    J --> K
+    K -.-> A
 ```
 
 The application separates presentation, interaction logic,
@@ -170,7 +179,17 @@ accounting-support-chatbot/
 ├── css/
 │   └── style.css
 ├── docs/
+│   ├── bdd-testing-guide.md
+│   ├── requirements-traceability-matrix.md
 │   └── validation-log.md
+├── features/
+│   ├── chatbot.feature
+│   ├── environment.py
+│   ├── pages/
+│   │   ├── __init__.py
+│   │   └── chatbot_page.py
+│   └── steps/
+│       └── chatbot_steps.py
 ├── js/
 │   ├── chatbot.mjs
 │   ├── script.js
@@ -223,7 +242,8 @@ Click the floating chat launcher to start a conversation.
 ## Automated Software Testing
 
 The project uses automated unit tests and browser-based
-functional and regression tests.
+functional and regression tests, as well as behavior-driven
+acceptance tests using Behave, Gherkin and Selenium.
 
 ### Development Environment
 
@@ -259,6 +279,24 @@ python -m pytest tests/test_foundation.py --browser=chrome -v --tb=short
 
 A compatible browser driver is required.
 
+### Behavior-Driven Acceptance Testing
+
+```powershell
+python -m behave --dry-run --format plain
+python -m behave -D browser=edge -D headless=true --format plain --no-capture
+```
+
+The BDD suite uses 15 scenario definitions (20 executable cases,
+including six FAQ examples), a Page Object Model and environment hooks
+for a local HTTP server and fresh browser sessions. To run a smoke test:
+
+```powershell
+python -m behave --tags=@smoke -D browser=edge -D headless=false --format plain --no-capture
+```
+
+See the [BDD testing guide](docs/bdd-testing-guide.md) and
+[requirements traceability matrix](docs/requirements-traceability-matrix.md).
+
 ## Recorded Validation Results
 
 Latest reported full validation: December 6, 2026.
@@ -269,8 +307,9 @@ Latest reported full validation: December 6, 2026.
 | Storage and state management | 9 | 0 |
 | Browser functional testing | 19 | 0 |
 | UI regression testing | 3 | 0 |
-| **Total automated tests** | **50** | **0** |
-| Manual UI validation | 7 | 0 |
+| BDD acceptance testing | 20 | 0 |
+| **Total automated tests** | **70** | **0** |
+| Earlier manual UI validation (separate run) | 7 | 0 |
 
 ### Execution Environment
 
@@ -281,16 +320,22 @@ Latest reported full validation: December 6, 2026.
 | Node.js | 24.22.1 |
 | pytest | 9.2.0 |
 | Selenium | 4.54.0 |
+| Behave | 1.3.3 |
 | Microsoft Edge | 158.0.4370.61 |
 
 ### Latest Test Suite Execution Times
 
 | Suite | Execution time |
 |---|---:|
-| JavaScript unit tests | 220.96 ms |
-| Selenium browser tests | 132.13 s |
+| JavaScript unit tests | 232.9208 ms |
+| pytest / Selenium browser tests | 124.70 s |
+| Behave / Selenium acceptance tests | 38.788 s |
 
-These values represent test-suite execution durations,
+All three final local runs returned exit code 0; the BDD run
+reported 139 passed steps and no skipped scenarios. The tests
+overlap in functionality; counts are executable cases, not unique features.
+
+These values represent reported test-suite execution durations,
 not chatbot response latency benchmarks.
 
 ### Regression Validation
@@ -307,7 +352,11 @@ The automated suite verifies previously identified issues:
 
 Chrome automation was blocked by a driver distribution
 access restriction. Successful browser validation was
-completed using Microsoft Edge.
+completed using Microsoft Edge. A local HTTP server connection reset
+(WinError 10054) occurred during the final BDD run without causing
+a scenario failure; its precise cause has not been established.
+A prior deletion-test error caused by an unhandled confirmation dialog
+was fixed in the Page Object and verified by retest and full regression.
 
 Passing the implemented test suite does not establish
 complete code coverage or the absence of all software defects.
@@ -325,8 +374,8 @@ Additional validation details are available in the
 - Responses are generic educational examples rather than
   verified product-specific instructions.
 - Automated cross-browser validation remains incomplete.
-- Behavior-driven testing and continuous integration
-  are not yet completed.
+- Continuous integration and clean-environment installation have not yet been validated.
+- No quantitative code coverage measurement or production deployment is claimed.
 
 Users should not enter confidential financial, personal,
 or authentication information.
@@ -342,7 +391,9 @@ or authentication information.
 - [x] Automated browser and regression testing
 - [x] Initial GitHub repository
 - [x] Application screenshot documentation
-- [ ] Behavior-driven development (BDD) test adaptation
+- [x] Behavior-driven development (BDD) test adaptation
+- [x] Full local regression validation (70 executable cases)
+- [x] Requirements traceability and BDD documentation
 - [ ] Continuous integration
 - [ ] Public demonstration deployment
 - [ ] Version 1.0.0 release

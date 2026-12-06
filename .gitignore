@@ -14,3 +14,7 @@ node_modules/
 Thumbs.db
 # Legacy company assets are not part of the public demo.
 css/images/
+
+
+# Generated BDD test artifacts
+test-artifacts/
