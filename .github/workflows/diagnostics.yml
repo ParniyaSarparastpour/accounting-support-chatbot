@@ -1,0 +1,171 @@
+
+name: Browser Diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose-browser:
+    runs-on: windows-2025
+    timeout-minutes: 10
+
+    env:
+      PYTHONUTF8: '1'
+      SE_AVOID_STATS: 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.9'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+
+      - name: Inspect JavaScript MIME types
+        run: |
+          python -c "import mimetypes; print('.js:', mimetypes.guess_type('script.js')); print('.mjs:', mimetypes.guess_type('chatbot.mjs'))"
+
+      - name: Browser diagnostics
+        shell: pwsh
+        run: |
+          @'
+          import json
+          from pathlib import Path
+          from functools import partial
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from threading import Thread
+          from urllib.request import urlopen
+
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.webdriver.support import expected_conditions as EC
+
+          artifacts = Path("test-artifacts/diagnostics")
+          artifacts.mkdir(parents=True, exist_ok=True)
+
+          handler = partial(
+              SimpleHTTPRequestHandler,
+              directory=str(Path.cwd())
+          )
+
+          server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+          thread = Thread(target=server.serve_forever, daemon=True)
+          thread.start()
+
+          base_url = f"http://127.0.0.1:{server.server_port}"
+          driver = None
+
+          def snapshot(driver):
+              return driver.execute_script("""
+                  const button = document.getElementById('chatBtn');
+                  const panel = document.getElementById('chatPopup');
+                  return {
+                      readyState: document.readyState,
+                      expanded: button.getAttribute('aria-expanded'),
+                      panelClass: panel.className,
+                      panelDisplay: getComputedStyle(panel).display,
+                      viewportWidth: innerWidth,
+                      viewportHeight: innerHeight
+                  };
+              """)
+
+          try:
+              for path in [
+                  "/js/script.js",
+                  "/js/chatbot.mjs",
+                  "/js/storage.mjs"
+              ]:
+                  with urlopen(base_url + path, timeout=10) as response:
+                      print(
+                          path,
+                          response.status,
+                          response.headers.get("Content-Type"),
+                          flush=True
+                      )
+
+              options = webdriver.EdgeOptions()
+              options.add_argument("--headless=new")
+              options.add_argument("--window-size=1280,950")
+              options.set_capability(
+                  "goog:loggingPrefs",
+                  {"browser": "ALL"}
+              )
+
+              driver = webdriver.Edge(options=options)
+              driver.set_page_load_timeout(30)
+
+              print("Browser version:",
+                    driver.capabilities.get("browserVersion"))
+
+              driver.get(base_url)
+
+              before = snapshot(driver)
+              print("BEFORE CLICK:", json.dumps(before))
+
+              driver.save_screenshot(
+                  str(artifacts / "before-click.png")
+              )
+
+              driver.find_element(By.ID, "chatBtn").click()
+
+              try:
+                  WebDriverWait(driver, 10).until(
+                      EC.visibility_of_element_located(
+                          (By.ID, "chatPopup")
+                      )
+                  )
+                  print("SMOKE TEST: PASS")
+              finally:
+                  after = snapshot(driver)
+                  print("AFTER CLICK:", json.dumps(after))
+
+                  driver.save_screenshot(
+                      str(artifacts / "after-click.png")
+                  )
+
+                  (artifacts / "page.html").write_text(
+                      driver.page_source,
+                      encoding="utf-8"
+                  )
+
+          finally:
+              try:
+                  if driver is not None:
+                      try:
+                          logs = driver.get_log("browser")
+                          print("BROWSER CONSOLE:")
+                          print(json.dumps(logs, indent=2))
+
+                          (artifacts / "browser-console.json").write_text(
+                              json.dumps(logs, indent=2),
+                              encoding="utf-8"
+                          )
+                      finally:
+                          driver.quit()
+              finally:
+                  server.shutdown()
+                  server.server_close()
+                  thread.join(timeout=5)
+          '@ | python -
+
+          exit $LASTEXITCODE
+
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-diagnostics
+          path: test-artifacts/diagnostics/
+          retention-days: 14
+          if-no-files-found: warn
