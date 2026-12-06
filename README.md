@@ -129,31 +129,20 @@ support questions through a responsive conversational interface.
 ## Software Architecture
 
 
-```mermaid
-flowchart TD
-    A["Presentation Layer - HTML and CSS"]
-    B["Application Controller - script.js"]
-    C["FAQ Engine - chatbot.mjs"]
-    D["Storage Module - storage.mjs"]
-    E["Text Normalization and Keyword Matching"]
-    F["Browser LocalStorage"]
-    G["Node.js Unit Tests"]
-    H["pytest and Selenium"]
-    I["Gherkin Scenarios"]
-    J["Behave Steps and Hooks"]
-    K["Selenium Page Object"]
 
-    A <--> B
-    B <--> C
-    B <--> D
-    C --> E
-    D <--> F
-    G -.-> C
+```mermaid
+graph TD
+    A[HTML and CSS] --> B[Application Controller]
+    B --> C[FAQ Response Engine]
+    B --> D[Conversation Storage]
+    C --> E[Text Normalization and Keyword Matching]
+    D --> F[Browser LocalStorage]
+    G[Node.js Unit Tests] -.-> C
     G -.-> D
-    H -.-> A
+    H[pytest and Selenium] -.-> A
     H -.-> B
-    I --> J
-    J --> K
+    I[Gherkin Scenarios] --> J[Behave Steps and Hooks]
+    J --> K[Selenium Page Object]
     K -.-> A
 ```
 
