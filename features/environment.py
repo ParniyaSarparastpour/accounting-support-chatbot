@@ -31,10 +31,19 @@ WINDOW_HEIGHT = 950
 WAIT_TIMEOUT = 10
 
 
+
 class QuietHTTPRequestHandler(SimpleHTTPRequestHandler):
+    """Serve JavaScript modules consistently across platforms."""
+
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".js": "application/javascript",
+        ".mjs": "application/javascript",
+    }
 
     def log_message(self, format, *args):
         pass
+
 
 
 def parse_boolean(value):
@@ -202,7 +211,7 @@ def after_scenario(context, scenario):
         return
 
     try:
-        if scenario.status.name == "failed":
+        if scenario.status.name in {"failed", "error", "hook_error"}:
             ARTIFACTS_DIR.mkdir(
                 parents=True,
                 exist_ok=True,

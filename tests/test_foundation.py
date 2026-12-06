@@ -19,20 +19,42 @@ RESPONSE_WINDOW = 1.2
 STORAGE_KEY = "hesab-assist.conversations.v1"
 
 
+
+class JavaScriptHTTPRequestHandler(SimpleHTTPRequestHandler):
+    """Serve JavaScript modules with explicit MIME types."""
+
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".js": "application/javascript",
+        ".mjs": "application/javascript",
+    }
+
+
 @pytest.fixture(scope="session")
 def base_url():
-    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
-    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    thread = Thread(target=server.serve_forever, daemon=True)
+    handler = partial(
+        JavaScriptHTTPRequestHandler,
+        directory=str(ROOT),
+    )
+
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0),
+        handler,
+    )
+
+    thread = Thread(
+        target=server.serve_forever,
+        daemon=True,
+    )
+
     thread.start()
+
     try:
         yield f"http://127.0.0.1:{server.server_port}"
     finally:
         server.shutdown()
         server.server_close()
         thread.join()
-
-
 
 
 def by_id(driver, identifier):

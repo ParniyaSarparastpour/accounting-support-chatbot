@@ -54,8 +54,16 @@ jobs:
           artifacts = Path("test-artifacts/diagnostics")
           artifacts.mkdir(parents=True, exist_ok=True)
 
+
+          class JavaScriptHTTPRequestHandler(SimpleHTTPRequestHandler):
+              extensions_map = {
+                  **SimpleHTTPRequestHandler.extensions_map,
+                  ".js": "application/javascript",
+                  ".mjs": "application/javascript",
+              }
+
           handler = partial(
-              SimpleHTTPRequestHandler,
+              JavaScriptHTTPRequestHandler,
               directory=str(Path.cwd())
           )
 
