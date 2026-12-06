@@ -15,7 +15,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 ROOT = Path(__file__).resolve().parents[1]
 WAIT = 8
-RESPONSE_WINDOW = 1.2 
+RESPONSE_WINDOW = 1.2
 STORAGE_KEY = "hesab-assist.conversations.v1"
 
 
