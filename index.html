@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Independent Persian rule-based accounting support chatbot demo.">
+  <meta name="theme-color" content="#001d56">
+  <title>Hesab Assist | پشتیبان حسابداری</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/script.js"></script>
+</head>
+<body>
+  <button type="button" class="chat-button" id="chatBtn" aria-label="باز کردن پشتیبان آنلاین" aria-expanded="false" aria-controls="chatPopup">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+  </button>
+
+  <section class="chat-popup hidden" id="chatPopup" role="dialog" aria-labelledby="chatTitle" aria-modal="false">
+    <header class="chat-header" id="chatHeader">
+      <div class="chat-title">
+        <button type="button" class="icon-button" id="closeChat" aria-label="بستن پنجره گفتگو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" class="icon-button hidden" id="backToChat" aria-label="بازگشت به گفتگو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </button>
+        <div class="chat-title-content">
+          <h1 id="chatTitle">پشتیبان آنلاین</h1>
+          <span class="brand-name" lang="en" dir="ltr">Hesab Assist</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="icon-button" id="historyBtn" aria-label="مشاهده سوابق مکالمات" aria-controls="chatHistory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9c-1.6 0-3-.4-4.3-1.1L3 21l1.3-4.7A9 9 0 1 1 21 11Z"/><circle cx="8" cy="11" r=".75" fill="currentColor"/><circle cx="12" cy="11" r=".75" fill="currentColor"/><circle cx="16" cy="11" r=".75" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="chat-history hidden" id="chatHistory" aria-label="سوابق مکالمه">
+      <button type="button" id="newChatBtn">+ ایجاد گفتگوی جدید</button>
+      <div class="history-empty" id="historyEmpty">
+        <p>هنوز گفتگویی ثبت نشده است.</p>
+        <span>پس از ارسال پیام، مکالمات شما در این بخش نمایش داده می‌شوند.</span>
+      </div>
+      <ul id="historyList" aria-label="فهرست مکالمات"></ul>
+    </section>
+
+    <main class="chat-body" id="chatBody">
+      <section class="chat-welcome" id="chatWelcome" aria-labelledby="welcomeTitle">
+        <div class="chat-logo"><img src="favicon.svg" width="84" height="84" alt=""></div>
+        <h2 class="welcome-title" id="welcomeTitle" lang="en" dir="ltr">Hesab Assist</h2>
+        <p class="welcome-text"><span class="welcome-spark" aria-hidden="true">✦</span> سلام! هر سوالی درباره نرم‌افزار حسابداری داری، بپرس.</p>
+        <p class="quick-questions-label">سوالات پیشنهادی</p>
+        <div class="chat-quick-questions" id="quickQuestions">
+          <button type="button" data-intent="invoice">چطور فاکتور صادر کنم؟</button>
+          <button type="button" data-intent="financial_report">گزارش مالی ماهانه</button>
+          <button type="button" data-intent="password">بازیابی رمز عبور</button>
+          <button type="button" data-intent="backup">پشتیبان‌گیری از داده‌ها</button>
+          <button type="button" data-intent="user_management">تعریف کاربر جدید</button>
+          <button type="button" data-intent="installation">نصب روی سیستم جدید</button>
+        </div>
+      </section>
+      <div class="chat-messages hidden" id="chatMessages" role="log" aria-label="پیام‌های گفتگو" aria-live="polite" aria-relevant="additions"></div>
+      <div class="typing-indicator hidden" id="typingIndicator" role="status" aria-label="در حال آماده‌سازی پاسخ">
+        <span></span><span></span><span></span>
+      </div>
+    </main>
+
+    <div class="chat-status" id="chatStatus" role="status" aria-live="polite"></div>
+    <form class="chat-input" id="chatInputBox" autocomplete="off">
+      <input type="text" id="chatInput" name="message" aria-label="متن پیام" placeholder="سوالت رو بپرس..." maxlength="1000" dir="auto">
+      <button type="submit" id="sendBtn" aria-label="ارسال پیام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3.8 10.1a2 2 0 0 0 0 3.8L21 20l-4.2-8L21 4Z"/><path d="M16.8 12H7"/></svg>
+      </button>
+      <button type="button" id="stopBtn" class="hidden" aria-label="توقف پاسخ">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+      </button>
+    </form>
+    <footer class="chat-footer">نمونه آموزشی · گفتگوها در همین مرورگر ذخیره می‌شوند</footer>
+  </section>
+
+  <template id="messageTemplate">
+    <article class="message">
+      <div class="message-bubble">
+        <div class="message-content" dir="auto"></div>
+        <button type="button" class="copy-button hidden" aria-label="کپی پاسخ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6Q16 4 14 4H6Q4 4 4 6V14Q4 16 6 16H8"/></svg>
+        </button>
+      </div>
+      <time class="message-time"></time>
+    </article>
+  </template>
+  <template id="historyItemTemplate">
+    <li class="history-item">
+      <button type="button" class="history-open">
+        <span class="history-title" dir="auto"></span>
+        <span class="history-preview" dir="auto"></span>
+        <time class="history-time"></time>
+      </button>
+      <button type="button" class="history-delete" aria-label="حذف مکالمه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>
+      </button>
+    </li>
+  </template>
+</body>
+</html>
