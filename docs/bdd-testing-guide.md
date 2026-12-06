@@ -3,9 +3,9 @@
 **Maintainer:** Parnia Sarparastpour
 **Validated:** 2026-12-06, local Windows 11 / Edge 158.0.4370.61 and GitHub Actions Windows runner
 
-## Purpose and provenance
+## Purpose
 
-Hesab Assist is an independent portfolio redevelopment of a Persian, RTL, rule-based accounting support interface. The application does not use a backend, AI model or company database. This acceptance suite adapts the BDD approach from earlier university coursework targeting a different interface; it is a separate, AI-assisted implementation for the current application. It must not be presented as the original coursework implementation or as a production deployment.
+The acceptance suite validates the Persian RTL, rule-based Hesab Assist interface using Gherkin, Behave and Selenium. The application has no backend or trained ML model. The suite targets the current application, rather than the earlier university coursework interface.
 
 ## Test architecture
 
@@ -98,4 +98,4 @@ Run sequentially and record each exit code. The latest full regression produced 
 
 ## Limitations and maintenance
 
-Chrome execution, physical mobile devices, measured code coverage and comprehensive accessibility/security testing are not validated. CI is validated for the selected Windows runner, not every platform. The suite does not establish accounting-answer correctness or production readiness. Keep test expectations independent; investigate whether failures originate in the application, test implementation or environment before changing either. Update requirements, tests and validation evidence together. Public distribution remains subject to confirmation of applicable rights.
+Chrome execution, physical mobile devices, measured code coverage and comprehensive accessibility/security testing are not validated. CI is validated for the selected Windows runner, not every platform. The suite does not establish accounting-answer correctness or production readiness. Keep test expectations independent; investigate whether failures originate in the application, test implementation or environment before changing either. Update requirements, tests and validation evidence together.

@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix — Hesab Assist
 
-**Baseline:** local regression run, 2026-12-06. **Owner:** Parnia Sarparastpour. **Status:** validated development candidate.
+**Baseline:** local regression run, 2026-12-06. **Owner:** Parnia Sarparastpour. **Status:** validated release candidate for v1.0.0.
 
 This retrospective matrix maps observed test assertions to requirements; it is not an original requirements specification. All references below correspond to tests reported as passing in the final Windows run. A test may support multiple requirements; do not sum matrix rows to calculate test totals.
 

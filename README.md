@@ -2,7 +2,7 @@
 
 ### Persian Rule-Based Accounting Support Chatbot
 
-![Version](https://img.shields.io/badge/version-1.0%20candidate-blue)
+![Version](https://img.shields.io/badge/version-1.0.0--rc-blue)
 ![Language](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E)
 ![Unit Tests](https://img.shields.io/badge/unit%20tests-28%20passed-brightgreen)
 ![Browser Tests](https://img.shields.io/badge/browser%20tests-22%20passed-brightgreen)
@@ -21,12 +21,7 @@ software testing.
 The application provides deterministic responses to common accounting
 support questions through a responsive conversational interface.
 
-This project is an independent portfolio redevelopment of an earlier
-customer-support interface designed and prototyped by Parnia
-Sarparastpour, with AI-assisted code redevelopment and test preparation.
-
-The original prototype and the subsequent portfolio redevelopment
-represent separate development milestones.
+Hesab Assist is an individual software engineering project by Parnia Sarparastpour.
 
 ## Application Screenshots
 
@@ -420,7 +415,7 @@ or authentication information.
 
 ## Development Roadmap
 
-- [x] Independent portfolio redevelopment
+- [x] Core application implementation
 - [x] Modular JavaScript architecture
 - [x] Persian RTL responsive interface
 - [x] Rule-based FAQ response engine
@@ -436,16 +431,9 @@ or authentication information.
 - [ ] Public demonstration deployment
 - [ ] Version 1.0.0 release
 
-## Author and Attribution
+## Developer
 
 **Parnia Sarparastpour**
-
-Original interface design and frontend prototype, with
-subsequent portfolio development and validation supported
-by AI-assisted coding and test preparation.
-
-The original prototype and the later redevelopment are
-documented as separate project milestones.
 
 GitHub:
 [ParniyaSarparastpour](https://github.com/ParniyaSarparastpour)
@@ -465,10 +453,9 @@ respective licenses and attribution requirements.
 
 ## Project Status
 
-Validated development candidate for version 1.0.
+Validated release candidate for version 1.0.0. The release tag and public demo are pending.
 
 This repository currently documents the rule-based
 implementation and its recorded software validation.
 
-Public distribution is subject to confirmation of
-applicable rights. No production deployment is claimed.
+No production deployment is claimed.

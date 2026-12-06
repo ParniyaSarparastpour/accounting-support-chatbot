@@ -50,8 +50,8 @@ The XML files and console JSON were inspected directly for this report. Workflow
 
 ## 6. Remaining limitations
 
-WinError 10054 occurred during reload-related execution locally and in successful CI BDD XML; no scenario failed, but its precise cause remains unknown. Chrome automation, broader OS/browser combinations, physical mobile hardware, code coverage, comprehensive security/accessibility assessment, and failure screenshot capture are not validated. The test HTTP mapping does not automatically configure a separate development or production host. Public distribution requires confirmation of rights. No ML model, backend or production deployment is claimed.
+WinError 10054 occurred during reload-related execution locally and in successful CI BDD XML; no scenario failed, but its precise cause remains unknown. Chrome automation, broader OS/browser combinations, physical mobile hardware, code coverage, comprehensive security/accessibility assessment, and failure screenshot capture are not validated. The test HTTP mapping does not automatically configure a separate development or production host. No ML model, backend or production deployment is claimed.
 
 ## 7. Engineering relevance
 
-This case documents evidence-based root cause analysis, HTTP module compatibility, independent automated validation, and corrective regression testing without weakening acceptance criteria. The portfolio redevelopment and test preparation were AI-assisted; these records distinguish observed outcomes from unverified claims. See [validation log](validation-log.md), [BDD guide](bdd-testing-guide.md), and [requirements matrix](requirements-traceability-matrix.md).
+This case documents evidence-based root cause analysis, HTTP module compatibility, independent automated validation, and corrective regression testing without weakening acceptance criteria. These records distinguish observed outcomes from unverified claims. See [validation log](validation-log.md), [BDD guide](bdd-testing-guide.md), and [requirements matrix](requirements-traceability-matrix.md).

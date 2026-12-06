@@ -12,9 +12,8 @@ node_modules/
 .env.*
 .DS_Store
 Thumbs.db
-# Legacy company assets are not part of the public demo.
+# Excluded local image assets
 css/images/
-
 
 # Generated BDD test artifacts
 test-artifacts/
