@@ -429,7 +429,10 @@ or authentication information.
 - [x] Public demonstration deployment
 - [x] Version 1.0.0 release
 
-## Portfolio Reports
+
+### Google Drive Portfolio
+
+[Access the Complete Portfolio — Google Drive](https://drive.google.com/drive/folders/1F9dH79MSfwCd0IHhPI-bvhJZCjCpA03-)
 
 Detailed bilingual engineering reports for Hesab Assist v1.0.0 (December 2026).
 
