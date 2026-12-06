@@ -11,6 +11,15 @@
 [![CI](https://github.com/ParniyaSarparastpour/accounting-support-chatbot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ParniyaSarparastpour/accounting-support-chatbot/actions/workflows/ci.yml)
 ![Interface](https://img.shields.io/badge/interface-Persian%20RTL-001D56)
 
+
+## Live Demo
+
+[![Launch Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-0078D4?style=for-the-badge)](https://parniyasarparastpour.github.io/accounting-support-chatbot/)
+
+Try Hesab Assist directly in your browser.
+No installation, backend service, or API key is required.
+
+
 ## Project Overview
 
 Hesab Assist is a Persian, right-to-left (RTL), rule-based customer
@@ -417,7 +426,7 @@ or authentication information.
 - [x] Full local regression validation (70 executable cases)
 - [x] Requirements traceability and BDD documentation
 - [x] Continuous integration — three successful jobs and diagnostic retest
-- [ ] Public demonstration deployment
+- [x] Public demonstration deployment
 - [ ] Version 1.0.0 release
 
 ## Developer
