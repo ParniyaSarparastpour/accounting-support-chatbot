@@ -21,8 +21,6 @@ software testing.
 The application provides deterministic responses to common accounting
 support questions through a responsive conversational interface.
 
-Hesab Assist is an individual software engineering project by Parnia Sarparastpour.
-
 ## Application Screenshots
 
 ### Welcome Screen and Conversation Interface
