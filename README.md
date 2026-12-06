@@ -2,7 +2,7 @@
 
 ### Persian Rule-Based Accounting Support Chatbot
 
-![Version](https://img.shields.io/badge/version-1.0.0--rc-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Language](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E)
 ![Unit Tests](https://img.shields.io/badge/unit%20tests-28%20passed-brightgreen)
 ![Browser Tests](https://img.shields.io/badge/browser%20tests-22%20passed-brightgreen)
@@ -427,7 +427,7 @@ or authentication information.
 - [x] Requirements traceability and BDD documentation
 - [x] Continuous integration — three successful jobs and diagnostic retest
 - [x] Public demonstration deployment
-- [ ] Version 1.0.0 release
+- [x] Version 1.0.0 release
 
 ## Developer
 
@@ -449,11 +449,10 @@ See:
 Third-party code and assets remain subject to their
 respective licenses and attribution requirements.
 
+
 ## Project Status
 
-Validated release candidate for version 1.0.0. The release tag and public demo are pending.
+Version 1.0.0 — initial stable release.
 
-This repository currently documents the rule-based
-implementation and its recorded software validation.
+The application is publicly available through GitHub Pages and has been validated through automated local and continuous integration testing.
 
-No production deployment is claimed.
